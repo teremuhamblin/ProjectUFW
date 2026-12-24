@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyse des scripts shell
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -print0 \
+            | xargs -0 --no-run-if-empty shellcheck --severity=style
+
+  markdown:
+    name: Lint Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            **/*.md
+            !node_modules
+
+  links:
+    name: Vérification des liens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude '<votre-compte>' --exclude 'mailto:' './**/*.md'
+          fail: true
+
+  structure:
+    name: Fichiers requis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la structure du dépôt
+        run: |
+          missing=0
+          for f in README.md LICENSE .gitignore \
+                   docs/README.md docs/structure.md docs/advanced.md \
+                   apps/README.md apps/install.md apps/scripts/setup-ufw.sh \
+                   .github/CONTRIBUTING.md .github/SECURITY.md .github/CODE_OF_CONDUCT.md; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Fichier manquant : $f"
+              missing=1
+            fi
+          done
+          grep -q "GNU GENERAL PUBLIC LICENSE" LICENSE || { echo "::error::LICENSE n'est pas la GPL"; missing=1; }
+          grep -q "Version 3" LICENSE || { echo "::error::LICENSE n'est pas la version 3"; missing=1; }
+          exit $missing
+
+  test-script:
+    name: Test setup-ufw.sh (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    needs: [shellcheck]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer UFW
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ufw
+
+      - name: Exécuter le script de configuration
+        run: |
+          chmod +x apps/setup-ufw.sh
+          sudo ./apps/setup-ufw.sh -p 22 -a "80/tcp 443/tcp"
+
+      - name: Vérifier le résultat
+        run: |
+          status="$(sudo ufw status verbose)"
+          echo "$status"
+          echo "$status" | grep -q "Status: active"
+          echo "$status" | grep -q "deny (incoming)"
+          echo "$status" | grep -q "allow (outgoing)"
+          echo "$status" | grep -q "22/tcp.*LIMIT"
+          echo "$status" | grep -q "80/tcp.*ALLOW"
+          echo "$status" | grep -q "443/tcp.*ALLOW"
+          echo "$status" | grep -q "Logging: on (low)"
+
+      - name: Vérifier la sauvegarde
+        run: sudo ls -d /root/ufw-backup-*
+
+      - name: Vérifier l'option -n (sans SSH)
+        run: |
+          sudo ./apps/setup-ufw.sh -n
+          if sudo ufw status | grep -q "22/tcp"; then
+            echo "::error::SSH ne devrait pas être autorisé avec -n"
+            exit 1
+          fi
