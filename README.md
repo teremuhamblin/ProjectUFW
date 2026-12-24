@@ -1,9 +1,14 @@
 # ProjectUFW
+[![CI](https://github.com/teremuhamblin/ProjectUFW/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/ProjectUFW/actions/workflows/ci.yml)
 
 Guide et ressources pour configurer le pare-feu **UFW** (Uncomplicated Firewall) en ligne de commande, et son interface graphique **GUFW**, sous **Linux Mint** et **Ubuntu**.
 
-![Licence](https://img.shields.io/badge/licence-GPL--3.0-blue)
-![Plateformes](https://img.shields.io/badge/plateformes-Linux%20Mint%20%7C%20Ubuntu-green)
+---
+
+![Licence](https://img.shields.io/badge/licence-GPL--3.0-red)
+![Plateformes](https://img.shields.io/badge/plateformes-Linux%20Mint%20%7C%20Ubuntu-red)
+
+---
 
 ## Objectifs
 
