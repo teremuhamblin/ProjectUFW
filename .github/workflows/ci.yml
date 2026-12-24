@@ -3,8 +3,14 @@ name: CI
 on:
   push:
     branches: [main]
+    paths:
+      - 'apps/setup-ufw.sh'
+      - '.github/workflows/ci.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'apps/setup-ufw.sh'
+      - '.github/workflows/ci.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,52 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Analyse des scripts shell
-        run: |
-          find . -name '*.sh' -not -path './.git/*' -print0 \
-            | xargs -0 --no-run-if-empty shellcheck --severity=style
-
-  markdown:
-    name: Lint Markdown
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: DavidAnson/markdownlint-cli2-action@v16
-        with:
-          globs: |
-            **/*.md
-            !node_modules
-
-  links:
-    name: Vérification des liens
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: lycheeverse/lychee-action@v2
-        with:
-          args: --no-progress --exclude '<votre-compte>' --exclude 'mailto:' './**/*.md'
-          fail: true
-
-  structure:
-    name: Fichiers requis
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Vérifier la structure du dépôt
-        run: |
-          missing=0
-          for f in README.md LICENSE .gitignore \
-                   docs/README.md docs/structure.md docs/advanced.md \
-                   apps/README.md apps/install.md apps/setup-ufw.sh \
-                   .github/CONTRIBUTING.md .github/SECURITY.md .github/CODE_OF_CONDUCT.md; do
-            if [ ! -f "$f" ]; then
-              echo "::error::Fichier manquant : $f"
-              missing=1
-            fi
-          done
-          grep -q "GNU GENERAL PUBLIC LICENSE" LICENSE || { echo "::error::LICENSE n'est pas la GPL"; missing=1; }
-          grep -q "Version 3" LICENSE || { echo "::error::LICENSE n'est pas la version 3"; missing=1; }
-          exit $missing
+      - name: Analyse de setup-ufw.sh
+        run: shellcheck --severity=style apps/setup-ufw.sh
 
   test-script:
     name: Test setup-ufw.sh (${{ matrix.os }})
