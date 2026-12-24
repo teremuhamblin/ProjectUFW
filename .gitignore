@@ -1,0 +1,70 @@
+# ProjectUFW - .gitignore
+
+# Éditeurs / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vim/
+*.sublime-workspace
+
+# Système (Linux / macOS / Windows)
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+.Trash-*
+.fuse_hidden*
+
+# Sauvegardes et temporaires
+*.bak
+*.backup
+*.orig
+*.rej
+*.tmp
+*.temp
+
+# Logs
+*.log
+logs/
+
+# Exports de configuration UFW (peuvent révéler votre réseau)
+*.rules.bak
+user.rules
+user6.rules
+before.rules.bak
+after.rules.bak
+ufw-backup/
+backup-ufw*/
+
+# Secrets et identifiants
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+id_rsa*
+id_ed25519*
+secrets/
+
+# Archives
+*.tar
+*.tar.gz
+*.zip
+*.deb
+
+# Environnements de test (VM, conteneurs)
+.vagrant/
+*.vdi
+*.qcow2
+*.iso
+
+# Python / Node (si vous ajoutez des scripts d'automatisation)
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
