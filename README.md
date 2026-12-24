@@ -48,8 +48,8 @@ sudo ufw status verbose
 ```bash
 git clone https://github.com/<votre-compte>/ProjectUFW.git
 cd ProjectUFW
-chmod +x apps/scripts/setup-ufw.sh
-sudo ./apps/scripts/setup-ufw.sh -p 22 -a "80/tcp 443/tcp"
+chmod +x apps/setup-ufw.sh
+sudo ./apps/setup-ufw.sh -p 22 -a "80/tcp 443/tcp"
 ```
 
 Le script sauvegarde `/etc/ufw`, réinitialise les règles, applique les politiques par défaut, limite SSH, autorise les ports demandés, active la journalisation et démarre le pare-feu.
