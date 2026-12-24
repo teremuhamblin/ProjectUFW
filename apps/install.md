@@ -107,3 +107,4 @@ sudo apt remove ufw gufw
 - [Présentation des applications](README.md)
 - [README principal](../README.md)
 - [Documentation du projet](../docs/README.md)
+- [Configuration avancée](../docs/advanced.md) et - Script automatisé : [setup-ufw.sh](scripts/setup-ufw.sh).
