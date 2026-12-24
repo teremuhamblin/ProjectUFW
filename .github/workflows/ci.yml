@@ -63,7 +63,12 @@ jobs:
           echo "$status" | grep -q "Logging: on (low)"
 
       - name: Vérifier la sauvegarde
-        run: sudo ls -d /root/ufw-backup-*
+        run: |
+          sudo bash -c '
+            dir=$(ls -d /root/ufw-backup-* | head -n1)
+            echo "Sauvegarde trouvée : $dir"
+            test -f "$dir/ufw/ufw.conf"
+          '
 
       - name: Vérifier l'option -n (sans SSH)
         run: |
