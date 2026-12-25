@@ -1,5 +1,12 @@
-##### README.md >> markdown
->> v1.2.0
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="ProjectUFW" width="100%">
+</p>
+
+<p align="center">
+  <!-- vos badges for-the-badge ici -->
+</p>
+
+# ProjectUFW
 
 ---
 
@@ -202,3 +209,9 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md).
 
 Ce projet est distribué sous licence **GPL-3.0**. Voir le fichier [LICENSE](LICENSE).
 
+<p align="center">
+  <img src="https://img.shields.io/badge/ProjectUFW-v1.2.0-red?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b" alt="ProjectUFW v1.2.0">
+</p>
+
+##### README.md >> markdown
+>> Version 1.2.0
