@@ -6,9 +6,7 @@
   <!-- vos badges for-the-badge ici -->
 </p>
 
-# ProjectUFW
-
----
+<p align="center">
 
 [![CI](https://img.shields.io/github/actions/workflow/status/teremuhamblin/ProjectUFW/ci.yml?branch=main&style=flat-square&label=CI&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/v/release/teremuhamblin/ProjectUFW?style=flat-square&label=version&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/releases)
@@ -19,6 +17,7 @@
 [![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/ProjectUFW?style=flat-square&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/commits)
 [![Issues](https://img.shields.io/github/issues/teremuhamblin/ProjectUFW?style=flat-square&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/issues)
 [![PRs bienvenues](https://img.shields.io/badge/PRs-bienvenues-red?style=flat-square&labelColor=2b2b2b)](.github/CONTRIBUTING.md)
+</p>
 
 ---
 
