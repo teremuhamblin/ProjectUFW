@@ -19,6 +19,12 @@
 
 Guide et ressources pour configurer le pare-feu **UFW** (Uncomplicated Firewall) en ligne de commande, et son interface graphique **GUFW**, sous **Linux Mint** et **Ubuntu**.
 
+![UFW](https://img.shields.io/badge/UFW-Firewall-red?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b)
+![GUFW](https://img.shields.io/badge/GUFW-GUI-red?style=for-the-badge&logo=gtk&logoColor=white&labelColor=2b2b2b)
+![Bash](https://img.shields.io/badge/Bash-Script-red?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2b2b2b)
+![iptables](https://img.shields.io/badge/Netfilter-iptables%20%7C%20nftables-red?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b)
+![Docker](https://img.shields.io/badge/Docker-Compatible-red?style=for-the-badge&logo=docker&logoColor=white&labelColor=2b2b2b)
+
 ***
 
 ## Sommaire
@@ -54,6 +60,10 @@ Guide et ressources pour configurer le pare-feu **UFW** (Uncomplicated Firewall)
 |---|---|
 | Linux Mint (Cinnamon, MATE, Xfce) | 21.x, 22.x |
 | Ubuntu | LTS recommandées (22.04, 24.04) |
+
+![Linux Mint](https://img.shields.io/badge/Linux%20Mint-21.x%20%7C%2022.x-red?style=for-the-badge&logo=linuxmint&logoColor=white&labelColor=2b2b2b)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04-red?style=for-the-badge&logo=ubuntu&logoColor=white&labelColor=2b2b2b)
+![APT](https://img.shields.io/badge/Paquets-APT-red?style=for-the-badge&logo=debian&logoColor=white&labelColor=2b2b2b)
 
 ## Contenu du dépôt
 
@@ -143,6 +153,11 @@ sudo ufw disable
 sudo cp -a /etc/ufw.bak-<date>/. /etc/ufw/
 sudo ufw enable
 ```
+
+![IPv6](https://img.shields.io/badge/IPv6-Support%C3%A9-red?style=for-the-badge&labelColor=2b2b2b)
+![Deny Incoming](https://img.shields.io/badge/Politique-Deny%20Incoming-red?style=for-the-badge&logo=letsencrypt&logoColor=white&labelColor=2b2b2b)
+![ShellCheck](https://img.shields.io/badge/ShellCheck-Valid%C3%A9-red?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2b2b2b)
+![Dry Run](https://img.shields.io/badge/Mode-Dry--Run-red?style=for-the-badge&labelColor=2b2b2b)
 
 ## Désinstallation
 
