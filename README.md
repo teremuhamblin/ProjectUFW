@@ -1,6 +1,20 @@
 ##### README.md >> markdown
 >> v1.2.0
 
+---
+
+[![CI](https://img.shields.io/github/actions/workflow/status/teremuhamblin/ProjectUFW/ci.yml?branch=main&style=flat-square&label=CI&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/release/teremuhamblin/ProjectUFW?style=flat-square&label=version&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/releases)
+[![Licence](https://img.shields.io/badge/licence-GPL--3.0-red?style=flat-square&labelColor=2b2b2b)](LICENSE)
+![Plateformes](https://img.shields.io/badge/plateformes-Linux%20Mint%20%7C%20Ubuntu-red?style=flat-square&labelColor=2b2b2b)
+![Pare-feu](https://img.shields.io/badge/pare--feu-UFW%20%7C%20GUFW-red?style=flat-square&labelColor=2b2b2b)
+![Shell](https://img.shields.io/badge/shell-Bash-red?style=flat-square&logo=gnubash&logoColor=white&labelColor=2b2b2b)
+[![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/ProjectUFW?style=flat-square&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/commits)
+[![Issues](https://img.shields.io/github/issues/teremuhamblin/ProjectUFW?style=flat-square&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/issues)
+[![PRs bienvenues](https://img.shields.io/badge/PRs-bienvenues-red?style=flat-square&labelColor=2b2b2b)](.github/CONTRIBUTING.md)
+
+---
+
 # ProjectUFW
 
 Guide et ressources pour configurer le pare-feu **UFW** (Uncomplicated Firewall) en ligne de commande, et son interface graphique **GUFW**, sous **Linux Mint** et **Ubuntu**.
