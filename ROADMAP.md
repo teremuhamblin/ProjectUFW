@@ -9,7 +9,7 @@ Historique des versions publiées : [CHANGELOG](CHANGELOG.md).
 | Version | Thème | Période visée | Statut |
 |---|---|---|---|
 | v1.0.0 | Socle initial | Décembre 2026 | ✅ Terminée |
-| v1.1.0 | Qualité et automatisation | T1 2027 | 🗓️ Planifiée |
+| v1.1.0 | Qualité et automatisation | Decembre 2026 | ✅ Terminée |
 | v1.2.0 | Simulation, sauvegarde et journalisation | Décembre 2026 | ✅ Terminée |
 | v1.3.0 | Banc de tests de charge | Décembre 2026 | ✅ Terminée |
 | v1.4.0 | Profils et exemples de règles | T1 2027 | 🗓️ Planifiée |
