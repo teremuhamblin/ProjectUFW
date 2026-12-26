@@ -59,7 +59,7 @@ Ajout d'un banc de tests de charge pour mesurer l'impact d'UFW sur le débit, la
 - Avertissements ajoutés à la documentation : tests réservés aux machines dont l'utilisateur est responsable, de préférence en réseau isolé ou en machine virtuelle.
 - Recommandation de réduire `--log-level` pendant les mesures de performance pour éviter la saturation disque.
 
-## [1.2.0] - AAAA-MM-JJ
+## [1.2.0] - 2026-12-25
 
 ### Ajouté
 
@@ -71,7 +71,10 @@ Ajout d'un banc de tests de charge pour mesurer l'impact d'UFW sur le débit, la
 
 - Commandes utiles enrichies (IP source, journaux).
 
-## [1.0.0] - 2026-12-31
+## [1.1.0] - 2026-12-24
+>> MISE A JOUR GLOBALE DE LA STRUCTURE
+
+## [1.0.0] - 2026-12-24
 
 Première version publique de ProjectUFW.
 
