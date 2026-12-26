@@ -2,7 +2,7 @@
   <img src="docs/assets/banner.svg" alt="ProjectUFW" width="100%">
 </p>
 
-<h1 align="center">🛡️ GuiUFW Firewall</h1>
+<h1 align="center">🛡️ ProjectUFW</h1>
 
 <p align="center">
   <strong>Durcissement du pare-feu Linux, de façon reproductible, auditable et réversible.</strong><br>
@@ -24,16 +24,15 @@
 
 | | Section | | Section |
 |---|---|---|---|
-| 🎯 | [Vision et objectifs](#-vision-et-objectifs) | 🧰 | [Commandes de référence](#-commandes-de-référence) |
-| 🖥️ | [Compatibilité](#️-compatibilité) | 🩺 | [Diagnostic et dépannage](#-diagnostic-et-dépannage) |
-| 🏗️ | [Architecture](#️-architecture) | 💾 | [Sauvegarde et restauration](#-sauvegarde-et-restauration) |
-| 📦 | [Structure du dépôt](#-structure-du-dépôt) | 🗑️ | [Désinstallation](#️-désinstallation) |
-| 🚀 | [Démarrage rapide](#-démarrage-rapide) | 📚 | [Documentation](#-documentation) |
-| ⚙️ | [Options du script](#️-options-du-script) | 🤝 | [Contribuer](#-contribuer) |
-| 🔐 | [Garanties de sécurité](#-garanties-de-sécurité) | 📝 | [Journal des versions](#-journal-des-versions) |
-| 🧪 | [Exemples de règles](#-exemples-de-règles) | ⚖️ | [Licence](#️-licence) |
-| 📈 | [Tests de charge](#-tests-de-charge) |
-| 🪟 | [Interface graphique GUFW](#-interface-graphique-gufw) | | |
+| 🎯 | [Vision et objectifs](#-vision-et-objectifs) | 📈 | [Tests de charge](#-tests-de-charge) |
+| 🖥️ | [Compatibilité](#️-compatibilité) | 🪟 | [Interface graphique GUFW](#-interface-graphique-gufw) |
+| 🏗️ | [Architecture](#️-architecture) | 🩺 | [Diagnostic et dépannage](#-diagnostic-et-dépannage) |
+| 📦 | [Structure du dépôt](#-structure-du-dépôt) | 💾 | [Sauvegarde et restauration](#-sauvegarde-et-restauration) |
+| 🚀 | [Démarrage rapide](#-démarrage-rapide) | 🗑️ | [Désinstallation](#️-désinstallation) |
+| ⚙️ | [Options du script](#️-options-du-script) | 📚 | [Documentation](#-documentation) |
+| 🔐 | [Garanties de sécurité](#-garanties-de-sécurité) | 🤝 | [Contribuer](#-contribuer) |
+| 🧪 | [Exemples de règles](#-exemples-de-règles) | 📝 | [Journal des versions](#-journal-des-versions) |
+| 🧰 | [Commandes de référence](#-commandes-de-référence) | ⚖️ | [Licence](#️-licence) |
 
 ---
 
@@ -49,6 +48,7 @@
 - 🔒 **Appliquer** une configuration initiale sécurisée grâce à un script.
 - 🧠 **Maîtriser** les réglages avancés : règles ciblées, journalisation, IPv6, Docker.
 - 🛟 **Sauvegarder, tester et restaurer** sa configuration sans risque.
+- 📈 **Mesurer** l'impact du pare-feu avec un banc de tests de charge.
 
 ---
 
@@ -100,9 +100,11 @@ flowchart LR
 
 | Élément | Rôle |
 |---|---|
-| 📖 [`docs/`](docs/) | Documentation générale, structure et configuration avancée |
-| ⚙️ [`apps/`](apps/) | Installation d'UFW / GUFW et script de configuration |
+| 📖 [`docs/`](docs/) | Documentation générale, structure, configuration avancée et tests de charge |
+| ⚙️ [`apps/`](apps/) | Installation d'UFW / GUFW, script de configuration (`setup-ufw.sh`) et script de tests de charge (`loadtest.sh`) |
+| 🧪 [`tests/`](tests/) | Scénarios k6 (`.js`), scripts de test (`.sh`) et résultats |
 | 🧬 [`.github/`](.github/) | Contribution, sécurité, code de conduite, CI |
+| 🗺️ [`ROADMAP.md`](ROADMAP.md) | Feuille de route jusqu'à la v2.0.0 |
 | 📝 [`CHANGELOG.md`](CHANGELOG.md) | Historique des versions |
 | ⚖️ [`LICENSE`](LICENSE) | Licence GPL-3.0 |
 
@@ -177,8 +179,9 @@ sequenceDiagram
 
 - 🚫 Politique par défaut : tout le trafic entrant est refusé.
 - 🌍 IPv6 pris en charge (`IPV6=yes` dans `/etc/default/ufw`).
-- 🧪 Script validé avec ShellCheck.
+- 🧪 Scripts validés avec ShellCheck.
 - 🔍 Mode simulation pour prévisualiser chaque changement.
+- 🛑 Script de tests de charge limité par défaut aux réseaux privés.
 
 ---
 
@@ -208,12 +211,15 @@ sudo ufw allow from 203.0.113.10                               # IP source de co
 | ⏸️ Désactiver | `sudo ufw disable` |
 | ♻️ Réinitialiser | `sudo ufw reset` |
 
+---
+
 ## 📈 Tests de charge
 
-Cette section explique comment mesurer l'impact d'UFW sur le débit, la latence et la tenue en charge, et comment vérifier que les règles `limit` se déclenchent bien.
+Cette section explique comment mesurer l'impact d'UFW sur le débit, la latence et la tenue en charge, et comment vérifier que les règles `limit` se déclenchent bien. Le détail des outils figure dans [`docs/loadtest.md`](docs/loadtest.md) et les scénarios dans [`tests/`](tests/README.md).
 
 ![iperf3](https://img.shields.io/badge/iperf3-D%C3%A9bit-3498db?style=for-the-badge&labelColor=2b2b2b)
 ![wrk](https://img.shields.io/badge/wrk-HTTP-2ecc71?style=for-the-badge&labelColor=2b2b2b)
+![k6](https://img.shields.io/badge/k6-Charge-7d64ff?style=for-the-badge&logo=k6&logoColor=white&labelColor=2b2b2b)
 ![hping3](https://img.shields.io/badge/hping3-SYN-e74c3c?style=for-the-badge&labelColor=2b2b2b)
 ![conntrack](https://img.shields.io/badge/conntrack-Suivi-f39c12?style=for-the-badge&labelColor=2b2b2b)
 
@@ -238,6 +244,17 @@ flowchart LR
 
 Réalisez chaque mesure trois fois au minimum et gardez la médiane. Utilisez la même machine cible, le même niveau de journalisation et la même durée pour toutes les séries.
 
+### 🤖 Script automatisé
+
+```bash
+chmod +x apps/loadtest.sh
+./apps/loadtest.sh -t 192.168.1.20 -p 443 --label ufw-off --dry-run   # simulation
+./apps/loadtest.sh -t 192.168.1.20 -p 443 --label ufw-on              # exécution
+./apps/loadtest.sh -t 192.168.1.20 --tool wrk -d 60 -c 400            # un seul outil
+```
+
+Les résultats sont écrits dans `results/<horodatage>-<label>/` (instantanés avant/après, sorties iperf3, wrk et k6). Par sécurité, le script refuse une cible hors réseau privé sauf avec `--i-own-target`.
+
 ### 🚦 Débit réseau (iperf3)
 
 ```bash
@@ -260,6 +277,15 @@ wrk -t4 -c200 -d30s --latency https://<ip-cible>/
 ```
 
 Comparez les requêtes par seconde et la latence au 99ᵉ centile, avec et sans règle `allow` explicite pour le service testé.
+
+### 🟣 Scénarios applicatifs (k6)
+
+```bash
+k6 run -e TARGET_URL=https://<ip-cible>/ tests/k6/http-smoke.js
+k6 run --vus 100 --duration 30s -e TARGET_URL=http://<ip-cible>:8080/ tests/k6/http-smoke.js
+```
+
+Le scénario `http-smoke.js` monte en charge par paliers et applique des seuils sur le taux d'erreur et sur la latence (p95, p99).
 
 ### 💥 Rafale de connexions (hping3)
 
@@ -367,8 +393,11 @@ sudo apt remove --purge gufw ufw
 - 🗂️ [Index de la documentation](docs/README.md)
 - 🧱 [Structure du projet](docs/structure.md)
 - 🔬 [Configuration avancée](docs/advanced.md)
+- 📈 [Tests de charge](docs/loadtest.md)
+- 🧪 [Banc de tests](tests/README.md)
 - 📱 [Présentation des applications](apps/README.md)
 - 📥 [Guide d'installation](apps/install.md)
+- 🗺️ [Feuille de route](ROADMAP.md)
 
 ---
 
@@ -383,6 +412,13 @@ Les contributions sont les bienvenues. Consultez :
 ---
 
 ## 📝 Journal des versions
+
+### 🏷️ v1.3.0
+
+- 📈 Ajout du script `apps/loadtest.sh` (iperf3, wrk, k6, `--dry-run`, instantanés système) et du dossier `tests/`
+- 📚 Nouvelle section « Tests de charge » : méthodologie, limitation SSH, indicateurs, modèle de rapport
+- 🎨 README restructuré par thèmes, badges par section et diagrammes Mermaid
+- 🔐 Cibles hors réseau privé refusées par défaut (`--i-own-target`)
 
 ### 🏷️ v1.2.0
 
@@ -400,7 +436,7 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md).
 Ce projet est distribué sous licence **GPL-3.0**. Voir le fichier [LICENSE](LICENSE).
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ProjectUFW-v1.2.0-e74c3c?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b" alt="ProjectUFW v1.2.0">
+  <img src="https://img.shields.io/badge/ProjectUFW-v1.3.0-e74c3c?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b" alt="ProjectUFW v1.3.0">
 </p>
 
-<p align="center"><sub>README.md · Version 1.2.0</sub></p>
+<p align="center"><sub>README.md · Version 1.3.0</sub></p>
