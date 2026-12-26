@@ -2,7 +2,7 @@
   <img src="docs/assets/banner.svg" alt="ProjectUFW" width="100%">
 </p>
 
-<h1 align="center">🛡️ ProjectUFW</h1>
+<h1 align="center">🛡️ GuiUFW Firewall</h1>
 
 <p align="center">
   <strong>Durcissement du pare-feu Linux, de façon reproductible, auditable et réversible.</strong><br>
