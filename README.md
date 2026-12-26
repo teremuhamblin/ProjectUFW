@@ -10,7 +10,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/teremuhamblin/ProjectUFW/ci.yml?branch=main&style=flat-square&label=CI&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/v/release/teremuhamblin/ProjectUFW?style=flat-square&label=version&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/releases)
-[![Licence](https://img.shields.io/badge/licence-GPL--3.0-red?style=flat-square&labelColor=2b2b2b)](LICENSE)
+
 ![Plateformes](https://img.shields.io/badge/plateformes-Linux%20Mint%20%7C%20Ubuntu-red?style=flat-square&labelColor=2b2b2b)
 ![Pare-feu](https://img.shields.io/badge/pare--feu-UFW%20%7C%20GUFW-red?style=flat-square&labelColor=2b2b2b)
 ![Shell](https://img.shields.io/badge/shell-Bash-red?style=flat-square&logo=gnubash&logoColor=white&labelColor=2b2b2b)
@@ -206,9 +206,11 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
+[![Licence](https://img.shields.io/badge/licence-GPL--3.0-red?style=flat-square&labelColor=2b2b2b)](LICENSE)
+
 Ce projet est distribué sous licence **GPL-3.0**. Voir le fichier [LICENSE](LICENSE).
 
-<p align="center">
+<p align="left">
   <img src="https://img.shields.io/badge/ProjectUFW-v1.2.0-red?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b" alt="ProjectUFW v1.2.0">
 </p>
 
