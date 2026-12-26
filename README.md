@@ -2,88 +2,114 @@
   <img src="docs/assets/banner.svg" alt="ProjectUFW" width="100%">
 </p>
 
+<h1 align="center">🛡️ ProjectUFW</h1>
+
 <p align="center">
-  <!-- vos badges for-the-badge ici -->
+  <strong>Durcissement du pare-feu Linux, de façon reproductible, auditable et réversible.</strong><br>
+  <sub>UFW en ligne de commande · GUFW en interface graphique · Linux Mint & Ubuntu</sub>
 </p>
 
 <p align="center">
-
-[![CI](https://img.shields.io/github/actions/workflow/status/teremuhamblin/ProjectUFW/ci.yml?branch=main&style=flat-square&label=CI&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/github/v/release/teremuhamblin/ProjectUFW?style=flat-square&label=version&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/releases)
-
-![Plateformes](https://img.shields.io/badge/plateformes-Linux%20Mint%20%7C%20Ubuntu-red?style=flat-square&labelColor=2b2b2b)
-![Pare-feu](https://img.shields.io/badge/pare--feu-UFW%20%7C%20GUFW-red?style=flat-square&labelColor=2b2b2b)
-![Shell](https://img.shields.io/badge/shell-Bash-red?style=flat-square&logo=gnubash&logoColor=white&labelColor=2b2b2b)
-[![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/ProjectUFW?style=flat-square&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/commits)
-[![Issues](https://img.shields.io/github/issues/teremuhamblin/ProjectUFW?style=flat-square&labelColor=2b2b2b&color=red)](https://github.com/teremuhamblin/ProjectUFW/issues)
-[![PRs bienvenues](https://img.shields.io/badge/PRs-bienvenues-red?style=flat-square&labelColor=2b2b2b)](.github/CONTRIBUTING.md)
+  <a href="https://github.com/teremuhamblin/ProjectUFW/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/teremuhamblin/ProjectUFW/ci.yml?branch=main&style=flat-square&label=CI&labelColor=2b2b2b&logo=githubactions&logoColor=white" alt="CI"></a>
+  <a href="https://github.com/teremuhamblin/ProjectUFW/releases"><img src="https://img.shields.io/github/v/release/teremuhamblin/ProjectUFW?style=flat-square&label=version&labelColor=2b2b2b&color=e74c3c" alt="Version"></a>
+  <a href="https://github.com/teremuhamblin/ProjectUFW/commits"><img src="https://img.shields.io/github/last-commit/teremuhamblin/ProjectUFW?style=flat-square&labelColor=2b2b2b&color=3498db" alt="Dernier commit"></a>
+  <a href="https://github.com/teremuhamblin/ProjectUFW/issues"><img src="https://img.shields.io/github/issues/teremuhamblin/ProjectUFW?style=flat-square&labelColor=2b2b2b&color=f39c12" alt="Issues"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-2ecc71?style=flat-square&labelColor=2b2b2b" alt="Licence"></a>
+  <a href=".github/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-bienvenues-9b59b6?style=flat-square&labelColor=2b2b2b" alt="PRs bienvenues"></a>
 </p>
 
 ---
 
-# ProjectUFW
+## 🧭 Sommaire
 
-Guide et ressources pour configurer le pare-feu **UFW** (Uncomplicated Firewall) en ligne de commande, et son interface graphique **GUFW**, sous **Linux Mint** et **Ubuntu**.
+| | Section | | Section |
+|---|---|---|---|
+| 🎯 | [Vision et objectifs](#-vision-et-objectifs) | 🧰 | [Commandes de référence](#-commandes-de-référence) |
+| 🖥️ | [Compatibilité](#️-compatibilité) | 🩺 | [Diagnostic et dépannage](#-diagnostic-et-dépannage) |
+| 🏗️ | [Architecture](#️-architecture) | 💾 | [Sauvegarde et restauration](#-sauvegarde-et-restauration) |
+| 📦 | [Structure du dépôt](#-structure-du-dépôt) | 🗑️ | [Désinstallation](#️-désinstallation) |
+| 🚀 | [Démarrage rapide](#-démarrage-rapide) | 📚 | [Documentation](#-documentation) |
+| ⚙️ | [Options du script](#️-options-du-script) | 🤝 | [Contribuer](#-contribuer) |
+| 🔐 | [Garanties de sécurité](#-garanties-de-sécurité) | 📝 | [Journal des versions](#-journal-des-versions) |
+| 🧪 | [Exemples de règles](#-exemples-de-règles) | ⚖️ | [Licence](#️-licence) |
+| 🪟 | [Interface graphique GUFW](#-interface-graphique-gufw) | | |
 
-![UFW](https://img.shields.io/badge/UFW-Firewall-red?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b)
-![GUFW](https://img.shields.io/badge/GUFW-GUI-red?style=for-the-badge&logo=gtk&logoColor=white&labelColor=2b2b2b)
-![Bash](https://img.shields.io/badge/Bash-Script-red?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2b2b2b)
-![iptables](https://img.shields.io/badge/Netfilter-iptables%20%7C%20nftables-red?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b)
-![Docker](https://img.shields.io/badge/Docker-Compatible-red?style=for-the-badge&logo=docker&logoColor=white&labelColor=2b2b2b)
+---
 
-***
+## 🎯 Vision et objectifs
 
-## Sommaire
+**ProjectUFW** réunit un guide et des ressources pour configurer **UFW** (*Uncomplicated Firewall*) en ligne de commande, ainsi que son interface graphique **GUFW**, sous **Linux Mint** et **Ubuntu**.
 
-- [Objectifs](#objectifs)
-- [Systèmes compatibles](#systèmes-compatibles)
-- [Contenu du dépôt](#contenu-du-dépôt)
-- [Démarrage rapide](#démarrage-rapide)
-- [Options du script](#options-du-script)
-- [Exemples de règles](#exemples-de-règles)
-- [Commandes utiles](#commandes-utiles)
-- [Dépannage](#dépannage)
-- [Sauvegarde et restauration](#sauvegarde-et-restauration)
-- [Désinstallation](#désinstallation)
-- [Interface graphique (GUFW)](#interface-graphique-gufw)
-- [Documentation](#documentation)
-- [Contribuer](#contribuer)
-- [Changelog](#changelog)
-- [Licence](#licence)
+![UFW](https://img.shields.io/badge/UFW-Firewall-e74c3c?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b)
+![GUFW](https://img.shields.io/badge/GUFW-GUI-3498db?style=for-the-badge&logo=gtk&logoColor=white&labelColor=2b2b2b)
+![Bash](https://img.shields.io/badge/Bash-Script-2ecc71?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2b2b2b)
 
-***
+- ⚡ **Déployer** UFW et GUFW rapidement.
+- 🔒 **Appliquer** une configuration initiale sécurisée grâce à un script.
+- 🧠 **Maîtriser** les réglages avancés : règles ciblées, journalisation, IPv6, Docker.
+- 🛟 **Sauvegarder, tester et restaurer** sa configuration sans risque.
 
-## Objectifs
+---
 
-- Installer et activer UFW / GUFW rapidement
-- Appliquer une configuration initiale sécurisée via un script
-- Comprendre les réglages avancés (règles ciblées, journalisation, IPv6, Docker)
-- Sauvegarder, tester et restaurer sa configuration en toute sécurité
+## 🖥️ Compatibilité
 
-## Systèmes compatibles
-
-| Distribution | Versions |
+| Distribution | Versions prises en charge |
 |---|---|
-| Linux Mint (Cinnamon, MATE, Xfce) | 21.x, 22.x |
-| Ubuntu | LTS recommandées (22.04, 24.04) |
+| 🌿 Linux Mint (Cinnamon, MATE, Xfce) | 21.x, 22.x |
+| 🟠 Ubuntu | LTS recommandées (22.04, 24.04) |
 
-![Linux Mint](https://img.shields.io/badge/Linux%20Mint-21.x%20%7C%2022.x-red?style=for-the-badge&logo=linuxmint&logoColor=white&labelColor=2b2b2b)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04-red?style=for-the-badge&logo=ubuntu&logoColor=white&labelColor=2b2b2b)
-![APT](https://img.shields.io/badge/Paquets-APT-red?style=for-the-badge&logo=debian&logoColor=white&labelColor=2b2b2b)
+![Linux Mint](https://img.shields.io/badge/Linux%20Mint-21.x%20%7C%2022.x-87cf3e?style=for-the-badge&logo=linuxmint&logoColor=white&labelColor=2b2b2b)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04-e95420?style=for-the-badge&logo=ubuntu&logoColor=white&labelColor=2b2b2b)
+![APT](https://img.shields.io/badge/Paquets-APT-a81d33?style=for-the-badge&logo=debian&logoColor=white&labelColor=2b2b2b)
 
-## Contenu du dépôt
+---
 
-| Dossier / fichier | Description |
+## 🏗️ Architecture
+
+UFW sert de surcouche simplifiée au-dessus de Netfilter. Le projet s'insère à deux niveaux : la configuration (script ou GUFW) et le filtrage effectif du noyau.
+
+![Netfilter](https://img.shields.io/badge/Netfilter-iptables%20%7C%20nftables-f39c12?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b)
+![Docker](https://img.shields.io/badge/Docker-Compatible-2496ed?style=for-the-badge&logo=docker&logoColor=white&labelColor=2b2b2b)
+
+```mermaid
+flowchart LR
+    A["👤 Administrateur"] --> B["📜 setup-ufw.sh"]
+    A --> C["🪟 GUFW"]
+    A --> D["⌨️ CLI ufw"]
+    B --> E["🛡️ UFW"]
+    C --> E
+    D --> E
+    E --> F["🔧 iptables / nftables"]
+    F --> G["🐧 Netfilter (noyau)"]
+    G --> H["🌐 Trafic réseau"]
+
+    style A fill:#2c3e50,stroke:#ecf0f1,color:#fff
+    style B fill:#27ae60,stroke:#1e8449,color:#fff
+    style C fill:#2980b9,stroke:#1f618d,color:#fff
+    style D fill:#8e44ad,stroke:#6c3483,color:#fff
+    style E fill:#e74c3c,stroke:#922b21,color:#fff
+    style F fill:#f39c12,stroke:#b9770e,color:#fff
+    style G fill:#34495e,stroke:#1c2833,color:#fff
+    style H fill:#16a085,stroke:#0e6655,color:#fff
+```
+
+---
+
+## 📦 Structure du dépôt
+
+| Élément | Rôle |
 |---|---|
-| [`docs/`](docs/) | Documentation générale, structure et configuration avancée |
-| [`apps/`](apps/) | Installation d'UFW / GUFW et script de configuration |
-| [`.github/`](.github/) | Contribution, sécurité, code de conduite, CI |
-| [`CHANGELOG.md`](CHANGELOG.md) | Historique des versions |
-| [`LICENSE`](LICENSE) | Licence GPL-3.0 |
+| 📖 [`docs/`](docs/) | Documentation générale, structure et configuration avancée |
+| ⚙️ [`apps/`](apps/) | Installation d'UFW / GUFW et script de configuration |
+| 🧬 [`.github/`](.github/) | Contribution, sécurité, code de conduite, CI |
+| 📝 [`CHANGELOG.md`](CHANGELOG.md) | Historique des versions |
+| ⚖️ [`LICENSE`](LICENSE) | Licence GPL-3.0 |
 
-## Démarrage rapide
+---
 
-### Option 1 : commandes manuelles
+## 🚀 Démarrage rapide
+
+### 🔹 Option 1 : commandes manuelles
 
 ```bash
 sudo apt update && sudo apt install ufw gufw
@@ -94,7 +120,7 @@ sudo ufw enable
 sudo ufw status verbose
 ```
 
-### Option 2 : script de configuration initiale
+### 🔸 Option 2 : script de configuration initiale
 
 ```bash
 git clone https://github.com/teremuhamblin/ProjectUFW.git
@@ -104,11 +130,31 @@ sudo ./apps/setup-ufw.sh --dry-run -p 22 -a "80/tcp 443/tcp"   # simulation
 sudo ./apps/setup-ufw.sh -p 22 -a "80/tcp 443/tcp"             # application
 ```
 
-Le script sauvegarde `/etc/ufw`, réinitialise les règles, applique les politiques par défaut, limite SSH, autorise les ports demandés, active la journalisation et démarre le pare-feu.
+Le script exécute le déroulé suivant :
 
-> ⚠️ Sur une machine distante, vérifiez le port SSH avant d'activer UFW, sinon vous risquez de perdre l'accès. Gardez une seconde session SSH ouverte pendant le test.
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Admin as 👤 Admin
+    participant S as 📜 setup-ufw.sh
+    participant U as 🛡️ UFW
+    Admin->>S: Lancement (--dry-run ou réel)
+    S->>S: 💾 Sauvegarde de /etc/ufw
+    S->>U: 🔄 Réinitialisation des règles
+    S->>U: 🚫 deny incoming / ✅ allow outgoing
+    S->>U: 🚦 Limitation SSH (port choisi)
+    S->>U: 🌐 Ouverture des ports demandés
+    S->>U: 📋 Activation de la journalisation
+    S->>U: ▶️ Démarrage du pare-feu
+    U-->>Admin: ✅ Statut détaillé
+```
 
-## Options du script
+> [!WARNING]
+> **Machine distante :** vérifiez le port SSH avant d'activer UFW, sous peine de perdre l'accès. Gardez une seconde session SSH ouverte pendant le test.
+
+---
+
+## ⚙️ Options du script
 
 | Option | Description | Défaut |
 |---|---|---|
@@ -119,7 +165,23 @@ Le script sauvegarde `/etc/ufw`, réinitialise les règles, applique les politiq
 | `--log-level <niveau>` | `off`, `low`, `medium`, `high`, `full` | `low` |
 | `-h`, `--help` | Affiche l'aide | n/a |
 
-## Exemples de règles
+---
+
+## 🔐 Garanties de sécurité
+
+![Deny Incoming](https://img.shields.io/badge/Politique-Deny%20Incoming-e74c3c?style=for-the-badge&logo=letsencrypt&logoColor=white&labelColor=2b2b2b)
+![IPv6](https://img.shields.io/badge/IPv6-Support%C3%A9-3498db?style=for-the-badge&labelColor=2b2b2b)
+![ShellCheck](https://img.shields.io/badge/ShellCheck-Valid%C3%A9-2ecc71?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2b2b2b)
+![Dry Run](https://img.shields.io/badge/Mode-Dry--Run-f39c12?style=for-the-badge&labelColor=2b2b2b)
+
+- 🚫 Politique par défaut : tout le trafic entrant est refusé.
+- 🌍 IPv6 pris en charge (`IPV6=yes` dans `/etc/default/ufw`).
+- 🧪 Script validé avec ShellCheck.
+- 🔍 Mode simulation pour prévisualiser chaque changement.
+
+---
+
+## 🧪 Exemples de règles
 
 ```bash
 sudo ufw app list                                              # profils disponibles
@@ -128,31 +190,64 @@ sudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp    # SSH depuis le L
 sudo ufw allow from 203.0.113.10                               # IP source de confiance
 ```
 
-## Commandes utiles
+---
+
+## 🧰 Commandes de référence
 
 | Action | Commande |
 |---|---|
-| Voir l'état | `sudo ufw status verbose` |
-| Autoriser un port | `sudo ufw allow 443/tcp` |
-| Bloquer un port | `sudo ufw deny 23` |
-| Autoriser une IP source | `sudo ufw allow from 203.0.113.10` |
-| Lister avec numéros | `sudo ufw status numbered` |
-| Supprimer une règle | `sudo ufw delete 3` |
-| Journaux | `sudo tail -f /var/log/ufw.log` |
-| Recharger | `sudo ufw reload` |
-| Désactiver | `sudo ufw disable` |
-| Réinitialiser | `sudo ufw reset` |
+| 👁️ Voir l'état | `sudo ufw status verbose` |
+| ✅ Autoriser un port | `sudo ufw allow 443/tcp` |
+| 🚫 Bloquer un port | `sudo ufw deny 23` |
+| 🎯 Autoriser une IP source | `sudo ufw allow from 203.0.113.10` |
+| 🔢 Lister avec numéros | `sudo ufw status numbered` |
+| ❌ Supprimer une règle | `sudo ufw delete 3` |
+| 📜 Journaux | `sudo tail -f /var/log/ufw.log` |
+| 🔄 Recharger | `sudo ufw reload` |
+| ⏸️ Désactiver | `sudo ufw disable` |
+| ♻️ Réinitialiser | `sudo ufw reset` |
 
-## Dépannage
+---
 
-| Problème | Piste |
+## 🪟 Interface graphique GUFW
+
+- 🌿 **Linux Mint** : menu **Pare-feu**
+- 🟠 **Ubuntu** : commande `gufw` ou menu des applications
+
+---
+
+## 🩺 Diagnostic et dépannage
+
+| Symptôme | Piste de résolution |
 |---|---|
-| Accès SSH perdu | Accès console, puis `sudo ufw allow <port>/tcp` |
-| Règle sans effet | `sudo ufw reload`, puis vérifier l'ordre avec `status numbered` |
-| Docker contourne UFW | Voir [Configuration avancée](docs/advanced.md) |
-| IPv6 non filtré | Vérifier `IPV6=yes` dans `/etc/default/ufw` |
+| 🔌 Accès SSH perdu | Accès console, puis `sudo ufw allow <port>/tcp` |
+| 🧱 Règle sans effet | `sudo ufw reload`, puis vérifier l'ordre avec `status numbered` |
+| 🐳 Docker contourne UFW | Voir [Configuration avancée](docs/advanced.md) |
+| 🌍 IPv6 non filtré | Vérifier `IPV6=yes` dans `/etc/default/ufw` |
 
-## Sauvegarde et restauration
+```mermaid
+flowchart TD
+    P["❓ Problème réseau"] --> Q1{"SSH inaccessible ?"}
+    Q1 -- Oui --> R1["🖥️ Accès console<br/>ufw allow port/tcp"]
+    Q1 -- Non --> Q2{"Règle sans effet ?"}
+    Q2 -- Oui --> R2["🔄 ufw reload<br/>status numbered"]
+    Q2 -- Non --> Q3{"Docker ou IPv6 ?"}
+    Q3 -- Docker --> R3["🐳 docs/advanced.md"]
+    Q3 -- IPv6 --> R4["🌍 IPV6=yes"]
+
+    style P fill:#e74c3c,color:#fff,stroke:#922b21
+    style Q1 fill:#f39c12,color:#fff,stroke:#b9770e
+    style Q2 fill:#f39c12,color:#fff,stroke:#b9770e
+    style Q3 fill:#f39c12,color:#fff,stroke:#b9770e
+    style R1 fill:#27ae60,color:#fff,stroke:#1e8449
+    style R2 fill:#27ae60,color:#fff,stroke:#1e8449
+    style R3 fill:#2980b9,color:#fff,stroke:#1f618d
+    style R4 fill:#2980b9,color:#fff,stroke:#1f618d
+```
+
+---
+
+## 💾 Sauvegarde et restauration
 
 ```bash
 sudo ufw disable
@@ -160,59 +255,56 @@ sudo cp -a /etc/ufw.bak-<date>/. /etc/ufw/
 sudo ufw enable
 ```
 
-![IPv6](https://img.shields.io/badge/IPv6-Support%C3%A9-red?style=for-the-badge&labelColor=2b2b2b)
-![Deny Incoming](https://img.shields.io/badge/Politique-Deny%20Incoming-red?style=for-the-badge&logo=letsencrypt&logoColor=white&labelColor=2b2b2b)
-![ShellCheck](https://img.shields.io/badge/ShellCheck-Valid%C3%A9-red?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2b2b2b)
-![Dry Run](https://img.shields.io/badge/Mode-Dry--Run-red?style=for-the-badge&labelColor=2b2b2b)
+---
 
-## Désinstallation
+## 🗑️ Désinstallation
 
 ```bash
 sudo ufw disable
 sudo apt remove --purge gufw ufw
 ```
 
-## Interface graphique (GUFW)
+---
 
-- Linux Mint : menu **Pare-feu**
-- Ubuntu : commande `gufw` ou menu des applications
+## 📚 Documentation
 
-## Documentation
+- 🗂️ [Index de la documentation](docs/README.md)
+- 🧱 [Structure du projet](docs/structure.md)
+- 🔬 [Configuration avancée](docs/advanced.md)
+- 📱 [Présentation des applications](apps/README.md)
+- 📥 [Guide d'installation](apps/install.md)
 
-- [Index de la documentation](docs/README.md)
-- [Structure du projet](docs/structure.md)
-- [Configuration avancée](docs/advanced.md)
-- [Présentation des applications](apps/README.md)
-- [Guide d'installation](apps/install.md)
+---
 
-## Contribuer
+## 🤝 Contribuer
 
 Les contributions sont les bienvenues. Consultez :
 
-- [CONTRIBUTING.md](.github/CONTRIBUTING.md)
-- [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
-- [SECURITY.md](.github/SECURITY.md) pour signaler une vulnérabilité
+- 📘 [CONTRIBUTING.md](.github/CONTRIBUTING.md)
+- 🕊️ [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
+- 🚨 [SECURITY.md](.github/SECURITY.md) pour signaler une vulnérabilité
 
-## Changelog
+---
 
-### v1.2.0
+## 📝 Journal des versions
 
-- Ajout du mode simulation `--dry-run`, de `--no-backup` et du niveau de log configurable `--log-level`
-- Nouvelles sections : options du script, exemples de règles, dépannage, sauvegarde/restauration, désinstallation
-- Badge de version, sommaire et tableau de compatibilité
-- Commandes utiles enrichies (IP source, journaux)
+### 🏷️ v1.2.0
+
+- ✨ Ajout du mode simulation `--dry-run`, de `--no-backup` et du niveau de log configurable `--log-level`
+- 📖 Nouvelles sections : options du script, exemples de règles, dépannage, sauvegarde/restauration, désinstallation
+- 🏅 Badge de version, sommaire et tableau de compatibilité
+- 🧰 Commandes utiles enrichies (IP source, journaux)
 
 Historique complet : [CHANGELOG.md](CHANGELOG.md).
 
-## Licence
+---
 
-[![Licence](https://img.shields.io/badge/licence-GPL--3.0-red?style=flat-square&labelColor=2b2b2b)](LICENSE)
+## ⚖️ Licence
 
 Ce projet est distribué sous licence **GPL-3.0**. Voir le fichier [LICENSE](LICENSE).
 
-<p align="left">
-  <img src="https://img.shields.io/badge/ProjectUFW-v1.2.0-red?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b" alt="ProjectUFW v1.2.0">
+<p align="center">
+  <img src="https://img.shields.io/badge/ProjectUFW-v1.2.0-e74c3c?style=for-the-badge&logo=linux&logoColor=white&labelColor=2b2b2b" alt="ProjectUFW v1.2.0">
 </p>
 
-##### README.md >> markdown
->> Version 1.2.0
+<p align="center"><sub>README.md · Version 1.2.0</sub></p>
