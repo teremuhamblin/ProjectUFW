@@ -32,6 +32,7 @@
 | ⚙️ | [Options du script](#️-options-du-script) | 🤝 | [Contribuer](#-contribuer) |
 | 🔐 | [Garanties de sécurité](#-garanties-de-sécurité) | 📝 | [Journal des versions](#-journal-des-versions) |
 | 🧪 | [Exemples de règles](#-exemples-de-règles) | ⚖️ | [Licence](#️-licence) |
+| 📈 | [Tests de charge](#-tests-de-charge) |
 | 🪟 | [Interface graphique GUFW](#-interface-graphique-gufw) | | |
 
 ---
@@ -206,6 +207,101 @@ sudo ufw allow from 203.0.113.10                               # IP source de co
 | 🔄 Recharger | `sudo ufw reload` |
 | ⏸️ Désactiver | `sudo ufw disable` |
 | ♻️ Réinitialiser | `sudo ufw reset` |
+
+## 📈 Tests de charge
+
+Cette section explique comment mesurer l'impact d'UFW sur le débit, la latence et la tenue en charge, et comment vérifier que les règles `limit` se déclenchent bien.
+
+![iperf3](https://img.shields.io/badge/iperf3-D%C3%A9bit-3498db?style=for-the-badge&labelColor=2b2b2b)
+![wrk](https://img.shields.io/badge/wrk-HTTP-2ecc71?style=for-the-badge&labelColor=2b2b2b)
+![hping3](https://img.shields.io/badge/hping3-SYN-e74c3c?style=for-the-badge&labelColor=2b2b2b)
+![conntrack](https://img.shields.io/badge/conntrack-Suivi-f39c12?style=for-the-badge&labelColor=2b2b2b)
+
+> [!CAUTION]
+> Ne réalisez ces tests que sur des machines et des réseaux dont vous êtes responsable, de préférence en environnement isolé (VM, LAN de test). Une inondation de paquets vers un tiers est illégale.
+
+### 🧪 Méthodologie
+
+```mermaid
+flowchart LR
+    A["📏 1. Référence<br/>UFW désactivé"] --> B["🛡️ 2. Mesure<br/>UFW actif"]
+    B --> C["🔥 3. Montée en charge<br/>connexions / paquets"]
+    C --> D["📊 4. Observation<br/>CPU, conntrack, logs"]
+    D --> E["⚖️ 5. Comparaison<br/>et ajustement"]
+
+    style A fill:#2980b9,color:#fff,stroke:#1f618d
+    style B fill:#e74c3c,color:#fff,stroke:#922b21
+    style C fill:#f39c12,color:#fff,stroke:#b9770e
+    style D fill:#8e44ad,color:#fff,stroke:#6c3483
+    style E fill:#27ae60,color:#fff,stroke:#1e8449
+```
+
+Réalisez chaque mesure trois fois au minimum et gardez la médiane. Utilisez la même machine cible, le même niveau de journalisation et la même durée pour toutes les séries.
+
+### 🚦 Débit réseau (iperf3)
+
+```bash
+# Sur la machine protégée par UFW
+sudo apt install iperf3
+sudo ufw allow from 192.168.1.0/24 to any port 5201 proto tcp
+iperf3 -s
+
+# Sur la machine cliente
+iperf3 -c <ip-cible> -t 30 -P 4        # 30 s, 4 flux parallèles
+```
+
+Lancez d'abord le test avec `sudo ufw disable`, puis avec `sudo ufw enable`. L'écart de débit entre les deux mesure le coût du filtrage.
+
+### 🌐 Charge applicative HTTP (wrk)
+
+```bash
+sudo apt install wrk
+wrk -t4 -c200 -d30s --latency https://<ip-cible>/
+```
+
+Comparez les requêtes par seconde et la latence au 99ᵉ centile, avec et sans règle `allow` explicite pour le service testé.
+
+### 💥 Rafale de connexions (hping3)
+
+```bash
+sudo apt install hping3
+# Envoi borné de paquets SYN, à ne jamais lancer en mode --flood hors labo
+sudo hping3 -S -p 443 -i u1000 -c 10000 <ip-cible>
+```
+
+### 🔒 Vérification de la limitation SSH
+
+La règle `ufw limit` refuse une adresse qui tente 6 connexions ou plus en 30 secondes.
+
+```bash
+for i in $(seq 1 10); do
+  nc -zv -w2 <ip-cible> 22
+done
+```
+
+Les dernières tentatives doivent échouer, et l'entrée `[UFW LIMIT BLOCK]` doit apparaître dans `/var/log/ufw.log`.
+
+### 🔭 Indicateurs à surveiller
+
+| Indicateur | Commande | Signal d'alerte |
+|---|---|---|
+| 🧠 Charge CPU | `top` ou `htop` | `ksoftirqd` élevé en continu |
+| 🔗 Connexions suivies | `cat /proc/sys/net/netfilter/nf_conntrack_count` | Proche de `nf_conntrack_max` |
+| 📦 Plafond conntrack | `cat /proc/sys/net/netfilter/nf_conntrack_max` | Table saturée, paquets rejetés |
+| 📡 Sockets | `ss -s` | Explosion des états `SYN-RECV` ou `TIME-WAIT` |
+| 📜 Journaux | `sudo tail -f /var/log/ufw.log` | Volume de logs excessif |
+| 🧱 Compteurs de règles | `sudo iptables -L -v -n` | Règle inattendue très sollicitée |
+
+> [!TIP]
+> Sous forte charge, un `--log-level` élevé augmente nettement les écritures disque. Repassez à `low` pour les mesures de performance, puis ajustez selon vos besoins d'audit.
+
+### 📝 Modèle de rapport
+
+| Scénario | UFW | Log level | Débit (Gbit/s) | Req/s | Latence p99 (ms) | CPU (%) |
+|---|---|---|---|---|---|---|
+| Référence | off | n/a | | | | |
+| Standard | on | low | | | | |
+| Journalisation intensive | on | high | | | | |
 
 ---
 
