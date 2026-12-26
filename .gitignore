@@ -1,6 +1,8 @@
 # ProjectUFW - .gitignore
 
+# ─────────────────────────────────────────────
 # Éditeurs / IDE
+# ─────────────────────────────────────────────
 .vscode/
 .idea/
 *.swp
@@ -8,16 +10,22 @@
 *~
 .vim/
 *.sublime-workspace
+*.code-workspace
 
+# ─────────────────────────────────────────────
 # Système (Linux / macOS / Windows)
+# ─────────────────────────────────────────────
 .DS_Store
 Thumbs.db
 desktop.ini
 .directory
 .Trash-*
 .fuse_hidden*
+.nfs*
 
+# ─────────────────────────────────────────────
 # Sauvegardes et temporaires
+# ─────────────────────────────────────────────
 *.bak
 *.backup
 *.orig
@@ -25,20 +33,51 @@ desktop.ini
 *.tmp
 *.temp
 
+# ─────────────────────────────────────────────
 # Logs
+# ─────────────────────────────────────────────
 *.log
 logs/
 
+# ─────────────────────────────────────────────
 # Exports de configuration UFW (peuvent révéler votre réseau)
+# ─────────────────────────────────────────────
 *.rules.bak
 user.rules
 user6.rules
 before.rules.bak
 after.rules.bak
 ufw-backup/
+ufw-backup-*/
+ufw.bak-*/
 backup-ufw*/
+ufw-export*/
 
+# ─────────────────────────────────────────────
+# Tests de charge (apps/loadtest.sh, tests/)
+# Résultats horodatés : instantanés, iperf3, wrk, k6
+# ─────────────────────────────────────────────
+/results/*
+!/results/.gitkeep
+/tests/results/*
+!/tests/results/.gitkeep
+k6-summary*.json
+*.k6.json
+*.har
+snapshot-*.txt
+
+# ─────────────────────────────────────────────
+# Qualité et CI (markdownlint, lychee, Bats)
+# ─────────────────────────────────────────────
+.lycheecache
+lychee-report*
+.markdownlint-cli2.jsonc.bak
+.bats-tmp/
+coverage/
+
+# ─────────────────────────────────────────────
 # Secrets et identifiants
+# ─────────────────────────────────────────────
 .env
 .env.*
 !.env.example
@@ -46,25 +85,56 @@ backup-ufw*/
 *.pem
 *.crt
 *.p12
+*.pfx
+*.gpg
+*.kdbx
 id_rsa*
 id_ed25519*
 secrets/
 
+# ─────────────────────────────────────────────
 # Archives
+# ─────────────────────────────────────────────
 *.tar
 *.tar.gz
+*.tgz
 *.zip
-*.deb
+*.7z
 
+# ─────────────────────────────────────────────
+# Paquets et artefacts de build (.deb prévu en v2.0.0)
+# ─────────────────────────────────────────────
+*.deb
+*.buildinfo
+*.changes
+*.dsc
+dist/
+build/
+pkg/
+debian/.debhelper/
+debian/*.debhelper*
+debian/*.substvars
+debian/files
+debian/projectufw/
+
+# ─────────────────────────────────────────────
 # Environnements de test (VM, conteneurs)
+# ─────────────────────────────────────────────
 .vagrant/
 *.vdi
+*.vmdk
 *.qcow2
 *.iso
+.docker/
+docker-compose.override.yml
 
+# ─────────────────────────────────────────────
 # Python / Node (si vous ajoutez des scripts d'automatisation)
+# ─────────────────────────────────────────────
 __pycache__/
 *.pyc
 .venv/
 venv/
 node_modules/
+npm-debug.log*
+.npm/
